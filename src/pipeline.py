@@ -83,6 +83,41 @@ class PerioVisionPipeline:
                 self._cls_model = YOLO(str(self.cls_weights))
 
     @staticmethod
+    def _deduplicate_teeth(
+        teeth: list[dict[str, Any]], overlap_thresh: float = 0.45
+    ) -> list[dict[str, Any]]:
+        """Suppress overlapping duplicate tooth masks by confidence, keeping left-to-right order."""
+        if len(teeth) <= 1:
+            for idx, t in enumerate(teeth, start=1):
+                t["tooth_idx"] = idx
+            return list(teeth)
+
+        by_conf = sorted(teeth, key=lambda t: t["conf"], reverse=True)
+        kept: list[dict[str, Any]] = []
+        for cand in by_conf:
+            c_mask = cand["mask"] > 0
+            c_area = int(c_mask.sum())
+            if c_area == 0:
+                continue
+            is_dup = False
+            for prev in kept:
+                p_mask = prev["mask"] > 0
+                inter = int(np.logical_and(c_mask, p_mask).sum())
+                if inter == 0:
+                    continue
+                min_area = min(c_area, int(p_mask.sum()))
+                if min_area > 0 and (inter / float(min_area)) > overlap_thresh:
+                    is_dup = True
+                    break
+            if not is_dup:
+                kept.append(cand)
+
+        kept.sort(key=lambda t: t["cx"])
+        for idx, t in enumerate(kept, start=1):
+            t["tooth_idx"] = idx
+        return kept
+
+    @staticmethod
     def _extract_teeth(seg_res: Any, width: int, height: int) -> list[dict[str, Any]]:
         if seg_res.masks is None or seg_res.boxes is None or len(seg_res.boxes) == 0:
             return []
@@ -109,10 +144,7 @@ class PerioVisionPipeline:
                     "conf": float(confs[idx]),
                 }
             )
-        teeth.sort(key=lambda t: t["cx"])
-        for idx, t in enumerate(teeth, start=1):
-            t["tooth_idx"] = idx
-        return teeth
+        return PerioVisionPipeline._deduplicate_teeth(teeth)
 
     @staticmethod
     def _pair_adjacent_teeth(teeth: list[dict[str, Any]]) -> list[tuple[dict[str, Any], dict[str, Any]]]:
@@ -124,13 +156,20 @@ class PerioVisionPipeline:
         for i in range(len(teeth) - 1):
             left = teeth[i]
             right = teeth[i + 1]
+            cx_dist = float(right["cx"] - left["cx"])
+            min_w = float(min(left["width"], right["width"]))
+            # Skip vertically stacked / split fragments sharing the same horizontal column
+            if cx_dist < 0.45 * min_w:
+                continue
             gap = max(0.0, float(right["bbox"][0] - left["bbox"][2]))
             if gap <= max_gap:
                 pairs.append((left, right))
         return pairs
 
     def _classify_strip(self, strip_rgb: np.ndarray) -> dict[str, float]:
-        res = self._cls_model.predict(strip_rgb, verbose=False)[0]
+        # Ultralytics interprets numpy arrays as BGR (OpenCV convention), so convert RGB -> BGR.
+        strip_bgr = strip_rgb[:, :, ::-1].copy()
+        res = self._cls_model.predict(strip_bgr, imgsz=256, verbose=False)[0]
         raw_probs = res.probs.data.cpu().numpy()
         names = res.names
         prob_map = {cls_name: 0.0 for cls_name in CLASS_NAMES}
@@ -205,9 +244,16 @@ class PerioVisionPipeline:
             raise ValueError(f"Unsupported image shape: {arr.shape}")
 
         h, w = rgb.shape[:2]
+        if h > 1400 or h < 450:
+            target_h = 886
+            target_w = max(64, int(round(w * (target_h / float(h)))))
+            rgb = cv2.resize(rgb, (target_w, target_h), interpolation=cv2.INTER_AREA if h > target_h else cv2.INTER_LINEAR)
+            h, w = rgb.shape[:2]
         gray = to_grayscale_2d(rgb)
 
-        seg_res = self._seg_model.predict(rgb, conf=eff_seg_conf, retina_masks=True, verbose=False)[0]
+        # Ultralytics expects BGR numpy arrays; convert RGB -> BGR to match disk-loaded images.
+        bgr = rgb[:, :, ::-1].copy()
+        seg_res = self._seg_model.predict(bgr, conf=eff_seg_conf, imgsz=640, retina_masks=True, verbose=False)[0]
         teeth = self._extract_teeth(seg_res, w, h)
         pairs = self._pair_adjacent_teeth(teeth)
 

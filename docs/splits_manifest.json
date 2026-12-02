@@ -1,6 +1,6 @@
 {
   "seed": 141,
-  "source_root": "/Users/trungnguyen/P-141",
+  "source_root": "<P141_ROOT>",
   "leakage_checks": {
     "testing_excluded": true,
     "md5_overlap_across_splits": 0,

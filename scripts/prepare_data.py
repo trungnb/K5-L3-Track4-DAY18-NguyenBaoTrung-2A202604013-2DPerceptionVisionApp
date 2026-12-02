@@ -391,7 +391,7 @@ def prepare_dataset(
     # 7. Write docs/splits_manifest.json
     manifest = {
         "seed": seed,
-        "source_root": str(p141_root),
+        "source_root": "<P141_ROOT>",
         "leakage_checks": {
             "testing_excluded": True,
             "md5_overlap_across_splits": 0,
@@ -456,12 +456,20 @@ def prepare_dataset(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prepare DenPAR + P-141 datasets for Lab Day 18.")
-    parser.add_argument("--p141-root", type=Path, default=Path("/Users/trungnguyen/P-141"))
+    env_root = os.environ.get("P141_ROOT", "").strip()
+    parser.add_argument(
+        "--p141-root",
+        type=Path,
+        default=Path(env_root) if env_root else None,
+        help="Path to local DenPAR + P-141 data root (or set P141_ROOT env var).",
+    )
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "dataset")
     parser.add_argument("--manifest", type=Path, default=REPO_ROOT / "docs" / "splits_manifest.json")
     parser.add_argument("--zip-out", type=Path, default=REPO_ROOT / "build" / "day18_denpar_data.zip")
     parser.add_argument("--seed", type=int, default=141)
     args = parser.parse_args()
+    if args.p141_root is None:
+        parser.error("Provide --p141-root <DATA_ROOT> or set the P141_ROOT environment variable.")
 
     res = prepare_dataset(
         p141_root=args.p141_root,
