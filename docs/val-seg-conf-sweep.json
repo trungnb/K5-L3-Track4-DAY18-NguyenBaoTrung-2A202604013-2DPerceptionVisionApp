@@ -1,0 +1,142 @@
+[
+  {
+    "conf": 0.15,
+    "tp": 561,
+    "fp": 27,
+    "fn": 15,
+    "precision": 0.9541,
+    "recall": 0.974,
+    "f1": 0.9639,
+    "mean_matched_iou": 0.9297,
+    "by_jaw": {
+      "upper": {
+        "tp": 266,
+        "fp": 17,
+        "fn": 8,
+        "precision": 0.9399,
+        "recall": 0.9708,
+        "f1": 0.9551
+      },
+      "lower": {
+        "tp": 295,
+        "fp": 10,
+        "fn": 7,
+        "precision": 0.9672,
+        "recall": 0.9768,
+        "f1": 0.972
+      }
+    }
+  },
+  {
+    "conf": 0.25,
+    "tp": 558,
+    "fp": 16,
+    "fn": 18,
+    "precision": 0.9721,
+    "recall": 0.9688,
+    "f1": 0.9704,
+    "mean_matched_iou": 0.9307,
+    "by_jaw": {
+      "upper": {
+        "tp": 266,
+        "fp": 10,
+        "fn": 8,
+        "precision": 0.9638,
+        "recall": 0.9708,
+        "f1": 0.9673
+      },
+      "lower": {
+        "tp": 292,
+        "fp": 6,
+        "fn": 10,
+        "precision": 0.9799,
+        "recall": 0.9669,
+        "f1": 0.9733
+      }
+    }
+  },
+  {
+    "conf": 0.35,
+    "tp": 556,
+    "fp": 14,
+    "fn": 20,
+    "precision": 0.9754,
+    "recall": 0.9653,
+    "f1": 0.9703,
+    "mean_matched_iou": 0.9309,
+    "by_jaw": {
+      "upper": {
+        "tp": 265,
+        "fp": 8,
+        "fn": 9,
+        "precision": 0.9707,
+        "recall": 0.9672,
+        "f1": 0.9689
+      },
+      "lower": {
+        "tp": 291,
+        "fp": 6,
+        "fn": 11,
+        "precision": 0.9798,
+        "recall": 0.9636,
+        "f1": 0.9716
+      }
+    }
+  },
+  {
+    "conf": 0.45,
+    "tp": 554,
+    "fp": 11,
+    "fn": 22,
+    "precision": 0.9805,
+    "recall": 0.9618,
+    "f1": 0.9711,
+    "mean_matched_iou": 0.9316,
+    "by_jaw": {
+      "upper": {
+        "tp": 263,
+        "fp": 6,
+        "fn": 11,
+        "precision": 0.9777,
+        "recall": 0.9599,
+        "f1": 0.9687
+      },
+      "lower": {
+        "tp": 291,
+        "fp": 5,
+        "fn": 11,
+        "precision": 0.9831,
+        "recall": 0.9636,
+        "f1": 0.9732
+      }
+    }
+  },
+  {
+    "conf": 0.55,
+    "tp": 550,
+    "fp": 10,
+    "fn": 26,
+    "precision": 0.9821,
+    "recall": 0.9549,
+    "f1": 0.9683,
+    "mean_matched_iou": 0.9333,
+    "by_jaw": {
+      "upper": {
+        "tp": 260,
+        "fp": 5,
+        "fn": 14,
+        "precision": 0.9811,
+        "recall": 0.9489,
+        "f1": 0.9647
+      },
+      "lower": {
+        "tp": 290,
+        "fp": 5,
+        "fn": 12,
+        "precision": 0.9831,
+        "recall": 0.9603,
+        "f1": 0.9715
+      }
+    }
+  }
+]

@@ -1,0 +1,72 @@
+{
+  "total_test_strips": 361,
+  "total_errors": 121,
+  "overall_error_rate": 0.3352,
+  "band_3pct": {
+    "band_pct_points": 3.0,
+    "near_total": 97,
+    "near_errors": 50,
+    "near_error_rate": 0.5155,
+    "far_total": 264,
+    "far_errors": 71,
+    "far_error_rate": 0.2689
+  },
+  "band_5pct": {
+    "band_pct_points": 5.0,
+    "near_total": 149,
+    "near_errors": 65,
+    "near_error_rate": 0.4362,
+    "far_total": 212,
+    "far_errors": 56,
+    "far_error_rate": 0.2642
+  },
+  "by_true_class": {
+    "0_low": {
+      "total": 153,
+      "errors": 18,
+      "error_rate": 0.1176
+    },
+    "1_moderate": {
+      "total": 122,
+      "errors": 77,
+      "error_rate": 0.6311
+    },
+    "2_severe": {
+      "total": 86,
+      "errors": 26,
+      "error_rate": 0.3023
+    }
+  },
+  "confusion_pairs": [
+    {
+      "true_class": "1_moderate",
+      "pred_class": "0_low",
+      "count": 59
+    },
+    {
+      "true_class": "1_moderate",
+      "pred_class": "2_severe",
+      "count": 18
+    },
+    {
+      "true_class": "2_severe",
+      "pred_class": "1_moderate",
+      "count": 17
+    },
+    {
+      "true_class": "0_low",
+      "pred_class": "1_moderate",
+      "count": 17
+    },
+    {
+      "true_class": "2_severe",
+      "pred_class": "0_low",
+      "count": 9
+    },
+    {
+      "true_class": "0_low",
+      "pred_class": "2_severe",
+      "count": 1
+    }
+  ]
+}

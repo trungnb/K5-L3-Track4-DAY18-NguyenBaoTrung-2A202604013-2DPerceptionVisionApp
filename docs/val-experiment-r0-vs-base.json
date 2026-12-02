@@ -1,0 +1,97 @@
+{
+  "model_family": "yolo26n",
+  "seg_base": "yolo26n-seg.pt",
+  "cls_base": "yolo26n-cls.pt",
+  "winner": "r0",
+  "best_cls_conf": 0.7,
+  "r0_val": {
+    "n_samples": 315,
+    "accuracy": 0.7778,
+    "macro_f1": 0.7456,
+    "f1_severe": 0.8286,
+    "recall_severe": 0.8286,
+    "precision_severe": 0.8286,
+    "qwk": 0.7765,
+    "confusion_matrix": [
+      [
+        147,
+        10,
+        3
+      ],
+      [
+        36,
+        40,
+        9
+      ],
+      [
+        5,
+        7,
+        58
+      ]
+    ]
+  },
+  "base_val": {
+    "n_samples": 315,
+    "accuracy": 0.7683,
+    "macro_f1": 0.7451,
+    "f1_severe": 0.8235,
+    "recall_severe": 0.9,
+    "precision_severe": 0.759,
+    "qwk": 0.7811,
+    "confusion_matrix": [
+      [
+        134,
+        22,
+        4
+      ],
+      [
+        24,
+        45,
+        16
+      ],
+      [
+        3,
+        4,
+        63
+      ]
+    ]
+  },
+  "cls_conf_sweep": [
+    {
+      "cls_conf": 0.45,
+      "flagged_rate": 0.1302,
+      "confident_count": 274,
+      "confident_accuracy": 0.8066
+    },
+    {
+      "cls_conf": 0.5,
+      "flagged_rate": 0.1365,
+      "confident_count": 272,
+      "confident_accuracy": 0.8088
+    },
+    {
+      "cls_conf": 0.55,
+      "flagged_rate": 0.1492,
+      "confident_count": 268,
+      "confident_accuracy": 0.806
+    },
+    {
+      "cls_conf": 0.6,
+      "flagged_rate": 0.1905,
+      "confident_count": 255,
+      "confident_accuracy": 0.8196
+    },
+    {
+      "cls_conf": 0.65,
+      "flagged_rate": 0.2349,
+      "confident_count": 241,
+      "confident_accuracy": 0.8465
+    },
+    {
+      "cls_conf": 0.7,
+      "flagged_rate": 0.2889,
+      "confident_count": 224,
+      "confident_accuracy": 0.8571
+    }
+  ]
+}

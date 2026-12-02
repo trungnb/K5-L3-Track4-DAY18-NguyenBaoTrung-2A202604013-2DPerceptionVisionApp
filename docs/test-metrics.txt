@@ -1,0 +1,30 @@
+=== LAB DAY 18 HELD-OUT TEST METRICS (DenPAR/Validation, 150 films) ===
+Model family: yolo26n (Stage 1=yolo26n-seg.pt, Stage 2=yolo26n-cls.pt, winner=r0)
+Locked thresholds from Lab-Val: seg_conf=0.45, cls_conf=0.70
+
+[Stage 1: Tooth Instance Segmentation on Lab-Test]
+  Ultralytics mask mAP50 = 0.9827, mask mAP50-95 = 0.8645
+  Ultralytics box  mAP50 = 0.9822, box  mAP50-95 = 0.8989
+  Greedy IoU>=0.50 overall: Precision = 0.9812, Recall = 0.9542, F1 = 0.9675 (TP=625, FP=12, FN=30)
+  Greedy IoU>=0.50 by jaw: {"upper": {"tp": 228, "fp": 4, "fn": 11, "precision": 0.9828, "recall": 0.954, "f1": 0.9682}, "lower": {"tp": 386, "fp": 8, "fn": 19, "precision": 0.9797, "recall": 0.9531, "f1": 0.9662}, "unknown": {"tp": 11, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "f1": 1.0}}
+
+[Stage 2: 3-Class %RBL Classification on Lab-Test]
+  n_strips = 361
+  Accuracy = 0.6648
+  Macro-F1 = 0.6445
+  F1(>33%) = 0.7273, Recall(>33%) = 0.6977, Precision(>33%) = 0.7595
+  QWK = 0.6821
+  Review-flag stats: {"cls_conf": 0.7, "margin_thresh": 0.15, "flagged_count": 141, "flagged_rate": 0.3906, "confident_accuracy": 0.8045, "flagged_error_rate": 0.5532}
+  Confusion matrix (rows=true, cols=pred [0_low,1_moderate,2_severe]): [[135, 17, 1], [59, 45, 18], [9, 17, 60]]
+
+Classification report:
+              precision    recall  f1-score   support
+
+       0_low     0.6650    0.8824    0.7584       153
+  1_moderate     0.5696    0.3689    0.4478       122
+    2_severe     0.7595    0.6977    0.7273        86
+
+    accuracy                         0.6648       361
+   macro avg     0.6647    0.6496    0.6445       361
+weighted avg     0.6553    0.6648    0.6460       361
+

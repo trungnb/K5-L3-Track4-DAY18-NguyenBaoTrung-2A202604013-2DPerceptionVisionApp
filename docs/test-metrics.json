@@ -1,0 +1,82 @@
+{
+  "model_family": "yolo26n",
+  "seg_weights": "yolo26n-seg.pt",
+  "cls_weights": "yolo26n-cls.pt",
+  "cls_winner": "r0",
+  "seg_conf": 0.45,
+  "cls_conf": 0.7,
+  "stage1_test": {
+    "n_films": 150,
+    "ultralytics_box_map50": 0.9822,
+    "ultralytics_box_map50_95": 0.8989,
+    "ultralytics_mask_map50": 0.9827,
+    "ultralytics_mask_map50_95": 0.8645,
+    "instance_iou50_precision": 0.9812,
+    "instance_iou50_recall": 0.9542,
+    "instance_iou50_f1": 0.9675,
+    "mean_matched_iou": 0.9288,
+    "tp": 625,
+    "fp": 12,
+    "fn": 30,
+    "by_jaw": {
+      "upper": {
+        "tp": 228,
+        "fp": 4,
+        "fn": 11,
+        "precision": 0.9828,
+        "recall": 0.954,
+        "f1": 0.9682
+      },
+      "lower": {
+        "tp": 386,
+        "fp": 8,
+        "fn": 19,
+        "precision": 0.9797,
+        "recall": 0.9531,
+        "f1": 0.9662
+      },
+      "unknown": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "stage2_test": {
+    "n_samples": 361,
+    "accuracy": 0.6648,
+    "macro_f1": 0.6445,
+    "f1_severe": 0.7273,
+    "recall_severe": 0.6977,
+    "precision_severe": 0.7595,
+    "qwk": 0.6821,
+    "confusion_matrix": [
+      [
+        135,
+        17,
+        1
+      ],
+      [
+        59,
+        45,
+        18
+      ],
+      [
+        9,
+        17,
+        60
+      ]
+    ],
+    "review_flag_stats": {
+      "cls_conf": 0.7,
+      "margin_thresh": 0.15,
+      "flagged_count": 141,
+      "flagged_rate": 0.3906,
+      "confident_accuracy": 0.8045,
+      "flagged_error_rate": 0.5532
+    }
+  }
+}
